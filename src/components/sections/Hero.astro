@@ -1,0 +1,230 @@
+---
+import { Picture } from "astro:assets";
+import art from "../../assets/reacao.png";
+import Button from "../ui/Button.astro";
+---
+
+<section
+  id="inicio"
+  class="wrap"
+  aria-labelledby="promise"
+  data-motion="slot-hero"
+>
+  <div class="stage">
+    <div class="art">
+      <Picture
+        src={art}
+        formats={["avif", "webp"]}
+        widths={[360, 540, 760, 1000, 1254]}
+        sizes="(max-width: 767px) 72vw, 50vw"
+        loading="eager"
+        fetchpriority="high"
+        alt=""
+      />
+    </div>
+    <div class="copy">
+      <p class="eyebrow">
+        Agência independente · Estratégia, design e performance
+      </p>
+      <h1 id="promise">
+        <em>SUA MARCA</em>{" "}
+        <em>
+          VALE <span>mais</span>
+        </em>{" "}
+        <em>
+          <span>
+            do que parece<b>.</b>
+          </span>
+        </em>
+      </h1>
+      <p class="lead">
+        Estratégia, design, site e mídia paga trabalhando como um time só. Para
+        negócios que querem cobrar melhor, vender mais e serem lembrados pelos
+        motivos certos.
+      </p>
+      <div class="actions">
+        <Button>Agendar diagnóstico</Button>
+        <Button secondary href="#trabalhos">
+          Ver trabalhos
+        </Button>
+      </div>
+      <!-- TODO:CLIENTE agenda e vagas confirmadas -->
+    </div>
+  </div>
+  <div class="baseline mono">
+    <a href="#agencia">
+      Scroll <strong>↓</strong>
+    </a>
+    <span>
+      SP, Brasil — <time>--:--:--</time>
+    </span>
+    <span>Reação Criativa ®</span>
+  </div>
+</section>
+<script>
+  const clock = document.querySelector("time")!;
+  const format = new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    timeStyle: "medium",
+  });
+  function tick() {
+    clock.textContent = format.format(new Date());
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+<style>
+  section {
+    min-height: 100svh;
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+  }
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-block: 48px;
+  }
+  .art {
+    position: absolute;
+    right: -3%;
+    width: 54%;
+    mix-blend-mode: lighten;
+    pointer-events: none;
+  }
+  .copy {
+    position: relative;
+  }
+  h1 {
+    font-size: min(8.2vw, 121px);
+    letter-spacing: -0.06em;
+    line-height: 0.89;
+    white-space: nowrap;
+    margin-left: -0.04em;
+  }
+  em {
+    display: block;
+    font-style: normal;
+  }
+  .eyebrow {
+    max-width: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    em {
+      animation: enter 0.85s var(--ease) backwards;
+    }
+    em:nth-child(2) {
+      animation-delay: 80ms;
+    }
+    em:last-child {
+      animation-delay: 160ms;
+    }
+    .art :global(img) {
+      animation: reveal 1.1s var(--ease) backwards;
+    }
+  }
+  @keyframes reveal {
+    from {
+      clip-path: inset(100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes enter {
+    from {
+      transform: translateY(45%);
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      transform: none;
+      clip-path: inset(-20%);
+    }
+  }
+  h1 b,
+  strong {
+    color: var(--pink);
+  }
+  .lead {
+    max-width: min(45vw, 535px);
+    margin-block: 32px;
+    color: var(--cream);
+    font-size: clamp(17px, 1.36vw, 21px);
+  }
+  .actions,
+  .baseline {
+    display: flex;
+    gap: 16px;
+  }
+  .baseline {
+    position: relative;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    min-height: 72px;
+    color: var(--cream-70);
+    gap: 48px;
+  }
+  .baseline a {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+  }
+  strong {
+    font-size: 20px;
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .actions {
+      flex-direction: column;
+      width: 265px;
+    }
+    .eyebrow {
+      max-width: 45ch;
+    }
+    .art {
+      top: 12%;
+    }
+  }
+  @media (max-width: 767px) {
+    section {
+      padding-top: 64px;
+    }
+    .stage {
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 0 20px;
+      gap: 16px;
+    }
+    .art {
+      position: static;
+      width: min(70vw, 27svh);
+    }
+    .eyebrow {
+      margin-bottom: 16px;
+      font-size: 10px;
+      max-width: 100%;
+    }
+    h1 {
+      font-size: 14vw;
+    }
+    .lead {
+      max-width: none;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+    .actions {
+      flex-direction: column;
+      gap: 12px;
+    }
+    .baseline {
+      min-height: 56px;
+      gap: 8px;
+    }
+    .baseline span:last-child {
+      display: none;
+    }
+  }
+</style>

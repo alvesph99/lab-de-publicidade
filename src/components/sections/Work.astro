@@ -1,0 +1,94 @@
+---
+import { getCollection, render } from "astro:content";
+import { Picture } from "astro:assets";
+const work = await getCollection("work");
+---
+
+<!-- TODO:CLIENTE quatro cases autorizados e métricas -->
+<section
+  class="wrap block"
+  id="trabalhos"
+  aria-labelledby="work"
+  data-motion="slot-work"
+>
+  <p class="eyebrow">[04] Trabalhos selecionados</p>
+  <h2 id="work">
+    {work.length > 1 ? "Menos portfólio." : "Por dentro"}{" "}
+    <span>{work.length > 1 ? "Mais resultado." : "da nossa marca."}</span>
+  </h2>
+  <div class="rail">
+    {work.map(async (entry) => {
+      const { Content } = await render(entry);
+      const d = entry.data;
+      return (
+        <article class="columns">
+          <div class="frame">
+            <Picture
+              src={d.imagem}
+              formats={["avif", "webp"]}
+              widths={[540, 800, 1000]}
+              sizes="(max-width:900px) 92vw,45vw"
+              loading="lazy"
+              alt={d.cliente}
+            />
+          </div>
+          <div>
+            <p class="mono">{d.setor}</p>
+            <h3>{d.cliente}</h3>
+            <p class="lead">{d.desafio}</p>
+            <p>{d.entregas.join(" · ")}</p>
+            {d.resultado?.map((m) => (
+              <p>
+                <strong>{m.valor}</strong> {m.rotulo}
+              </p>
+            ))}
+            <details>
+              <summary>Ver projeto</summary>
+              <Content />
+            </details>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+<style>
+  .rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 32px;
+  }
+  article {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    align-items: center;
+    min-width: 0;
+  }
+  .frame {
+    background: var(--ink-2);
+    overflow: hidden;
+    aspect-ratio: 16/10;
+  }
+  .frame :global(img) {
+    height: 100%;
+    object-fit: contain;
+    transition: transform var(--move);
+    mix-blend-mode: lighten;
+  }
+  article:hover :global(img) {
+    transform: scale(1.03);
+  }
+  p,
+  h3 {
+    margin-bottom: 24px;
+  }
+  summary {
+    cursor: pointer;
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+  }
+  summary:focus-visible {
+    outline-offset: -3px;
+  }
+</style>

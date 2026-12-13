@@ -1,0 +1,100 @@
+---
+import { whats } from "../../lead";
+---
+
+<footer class="wrap mono" data-motion="slot-footer">
+  <div>
+    <img src="/lab.webp" alt="" width="80" height="83" /> Reação Criativa
+  </div>
+  <strong aria-hidden="true"></strong>
+  <div>
+    © 2027 Labdepublicidade
+    <a href="https://www.instagram.com/labdepublicidade/">Instagram</a>
+    <a href={whats}>WhatsApp</a>
+    <a href="#privacidade">Política de privacidade</a>
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </div>
+  <details id="privacidade">
+    <summary>Privacidade e uso dos dados</summary>
+    <p>
+      Usamos seus dados de contato, respostas e origem da visita para avaliar o
+      projeto e responder ao pedido. O envio pode passar por provedores de
+      hospedagem e integração. Você pode pedir acesso, correção ou exclusão pelo
+      WhatsApp da Lab. Links externos seguem as políticas dos respectivos
+      serviços.
+    </p>
+    {import.meta.env.PUBLIC_GTM_ID && (
+      <button id="manage">Rever consentimento de marketing</button>
+    )}
+  </details>
+  <p>Fotos do acervo do site anterior da Lab · Colagem criada com IA</p>
+</footer>
+{import.meta.env.PUBLIC_GTM_ID && (
+  <aside hidden aria-label="Consentimento">
+    Podemos usar cookies de marketing e análise para medir campanhas?
+    <button id="yes">Aceitar</button>
+    <button id="no">Recusar</button>
+  </aside>
+)}
+<style>
+  footer {
+    padding: 64px 0 32px;
+  }
+  div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--gap);
+  }
+  img {
+    width: 80px;
+  }
+  strong:before {
+    content: "LAB DE PUBLICIDADE";
+  }
+  strong {
+    display: block;
+    white-space: nowrap;
+    font: 800 min(10.35vw, 153px)/0.84 var(--display);
+    letter-spacing: -0.065em;
+    opacity: 0.09;
+    overflow: hidden;
+    margin: 48px 0;
+  }
+  a,
+  summary,
+  button {
+    padding: 14px 0;
+    cursor: pointer;
+  }
+  p {
+    max-width: 80ch;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.6;
+  }
+  details {
+    margin-bottom: 16px;
+  }
+  aside {
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    background: var(--ink-2);
+    padding: 24px;
+    z-index: 12;
+  }
+  button {
+    margin: 8px;
+    padding: 12px;
+    border: 1px solid;
+  }
+</style>
+<script>
+  const privacy = document.querySelector("details#privacidade")!;
+  document
+    .querySelectorAll('a[href="#privacidade"]')
+    .forEach((a) =>
+      a.addEventListener("click", () => privacy.setAttribute("open", "")),
+    );
+</script>

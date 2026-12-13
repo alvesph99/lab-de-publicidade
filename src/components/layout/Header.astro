@@ -1,0 +1,200 @@
+---
+import Button from "../ui/Button.astro";
+const links = ["Serviços", "Parcerias", "Trabalhos", "Método", "FAQ"];
+---
+
+<a class="skip" href="#inicio">
+  Pular para o conteúdo
+</a>
+<header>
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Lab de Publicidade, início">
+      <img width="38" height="39" src="/lab.webp" alt="" />
+      <span>
+        LAB <b>DE</b>
+        <br />
+        PUBLICIDADE
+      </span>
+    </a>
+    <button aria-controls="menu" aria-expanded="false" class="mono">
+      Menu ☰
+    </button>
+    <nav id="menu" aria-label="Principal">
+      {links.map((name) => (
+        <a
+          class="mono"
+          href={
+            "#" +
+            name
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+          }
+        >
+          {name}
+        </a>
+      ))}
+      <Button compact>Agendar diagnóstico</Button>
+    </nav>
+  </div>
+</header>
+<style>
+  header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    transition: transform var(--move);
+  }
+  header.scrolled {
+    background: rgb(10 10 10/0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.hide:not(:focus-within) {
+    transform: translateY(-105%);
+  }
+  .wrap,
+  nav,
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wrap {
+    height: 80px;
+  }
+  .brand {
+    gap: 10px;
+    font: 800 17px/0.9 var(--display);
+    letter-spacing: -0.04em;
+  }
+  .brand img {
+    width: 38px;
+  }
+  b {
+    color: var(--pink);
+  }
+  nav {
+    gap: clamp(20px, 3vw, 48px);
+  }
+  nav a {
+    padding-block: 14px;
+  }
+  [aria-current]:before {
+    content: "";
+    position: absolute;
+    margin: 5px 0 0 -12px;
+    background: var(--pink);
+    border-radius: 50%;
+    width: 6px;
+    height: 6px;
+  }
+  button {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    nav :global(.btn) {
+      position: absolute;
+      right: max(var(--gutter), 50% - 680px);
+    }
+    .wrap:after {
+      content: "";
+      width: 202px;
+    }
+  }
+  @media (max-width: 1023px) {
+    .wrap {
+      height: 64px;
+    }
+    .brand {
+      font-size: 15px;
+    }
+    .brand img {
+      width: 31px;
+    }
+    button {
+      display: block;
+      min-height: 44px;
+    }
+    nav {
+      display: none;
+    }
+    header.open {
+      height: 100dvh;
+      background: var(--ink);
+      overflow: auto;
+    }
+    .open nav {
+      position: absolute;
+      inset: 80px var(--gutter) auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding-bottom: 32px;
+    }
+    nav .mono {
+      font: 700 38px/1 var(--display);
+      text-transform: none;
+      letter-spacing: -0.04em;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>
+<script>
+  const header = document.querySelector("header")!;
+  const toggle = header.querySelector("button")!;
+  function menu(open: boolean) {
+    header.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "Fechar ×" : "Menu ☰";
+    document.body.style.overflow = open ? "hidden" : "";
+    document
+      .querySelectorAll<HTMLElement>("main,footer,.skip")
+      .forEach((el) => (el.inert = open));
+  }
+  toggle.onclick = () => menu(!header.classList.contains("open"));
+  header.onclick = (e) => {
+    if ((e.target as Element).closest("a")) menu(false);
+  };
+  header.onkeydown = (e) => {
+    if (!header.classList.contains("open")) return;
+    if (e.key === "Escape") {
+      menu(false);
+      toggle.focus();
+    }
+    const nodes = header.querySelectorAll<HTMLElement>("a,button");
+    const first = nodes[0],
+      last = nodes[nodes.length - 1];
+    if (
+      e.key === "Tab" &&
+      document.activeElement === (e.shiftKey ? first : last)
+    ) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  };
+  matchMedia("(min-width:1024px)").onchange = () => menu(false);
+  let last = 0;
+  const links = Array.from(
+    header.querySelectorAll<HTMLAnchorElement>("nav a.mono"),
+  );
+  addEventListener(
+    "scroll",
+    () => {
+      header.classList.toggle("scrolled", scrollY > 80);
+      header.classList.toggle(
+        "hide",
+        scrollY > 80 && scrollY > last && !header.classList.contains("open"),
+      );
+      last = scrollY;
+      for (const link of links) {
+        const rect = document.querySelector(link.hash)!.getBoundingClientRect();
+        if (rect.top <= 150 && rect.bottom > 150)
+          link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    },
+    { passive: true },
+  );
+</script>

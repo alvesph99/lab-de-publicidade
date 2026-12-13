@@ -1,0 +1,105 @@
+---
+const {
+  href = "#contato",
+  compact = false,
+  secondary = false,
+  offer,
+  submit = false,
+} = Astro.props;
+const Tag = submit ? "button" : "a";
+---
+
+<Tag
+  href={submit ? undefined : href}
+  type={submit ? "submit" : undefined}
+  data-offer={offer}
+  class:list={["btn", { compact, secondary }]}
+>
+  <slot />
+  {!secondary && (
+    <i aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      >
+        <path d="M4 16 16 4M5 4h11v11" />
+      </svg>
+    </i>
+  )}
+</Tag>
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 56px;
+    padding: 0 24px;
+    background: var(--pink);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 650;
+    position: relative;
+    isolation: isolate;
+    transition: transform var(--move);
+  }
+  .btn:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    z-index: -1;
+    clip-path: inset(100% 0 0);
+    transition: clip-path var(--move);
+  }
+  .btn:hover:before {
+    clip-path: inset(0);
+  }
+  :global(.light) .btn:before {
+    background: var(--ink);
+  }
+  :global(.light) .btn:hover {
+    color: var(--cream);
+  }
+  i {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 100%;
+    background: var(--ink);
+    color: var(--cream);
+    transition: transform var(--move);
+  }
+  .btn:hover i {
+    transform: rotate(45deg);
+  }
+  .compact {
+    min-height: 44px;
+    padding: 0 16px;
+    gap: 16px;
+    font-size: 15px;
+  }
+  .compact i {
+    width: 24px;
+    height: 24px;
+  }
+  .secondary {
+    background: none;
+    border: 1px solid var(--cream);
+    color: var(--cream);
+    padding-inline: 32px;
+    font-weight: 500;
+  }
+  .secondary:hover {
+    color: var(--ink);
+  }
+  .btn:active {
+    transform: scale(0.98);
+    background: var(--pink-press);
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+const rows = [
+  ["Ponto de partida", "Briefing e pedido de peça", "Investigação do negócio"],
+  ["Time", "Vários fornecedores", "Um time integrado"],
+  ["Entrega", "Posts e anúncios soltos", "Estratégia que conecta tudo"],
+  [
+    "Comunicação",
+    "Relatório que ninguém lê",
+    "Reunião com decisão e próximos passos",
+  ],
+  ["Relação", "Você pede, a agência faz", "Parceria com acesso aos sócios"],
+];
+---
+
+<section class="light block" aria-labelledby="why" data-motion="slot-why">
+  <div class="wrap">
+    <p class="eyebrow">[06] Diferenciais</p>
+    <h2 id="why">
+      Agência comum <span>vs.</span> Lab.
+    </h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Critério</th>
+          <th scope="col">Agência comum</th>
+          <th scope="col">Lab</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([key, other, lab]) => (
+          <tr>
+            <th scope="row">{key}</th>
+            <td>{other}</td>
+            <td>{lab}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <!-- TODO:CLIENTE confirmar os três compromissos -->
+  </div>
+</section>
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  tr {
+    border-bottom: 1px solid var(--line);
+  }
+  td,
+  th {
+    padding: 24px 12px 24px 0;
+  }
+  td {
+    opacity: 0.72;
+  }
+  td:last-child {
+    opacity: 1;
+    font-weight: 600;
+  }
+  td:last-child:before {
+    content: "✳";
+    color: var(--pink);
+    margin-right: 8px;
+  }
+  @media (max-width: 767px) {
+    thead {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    tr,
+    td,
+    th {
+      display: block;
+    }
+    tr {
+      padding: 16px 0;
+    }
+    td,
+    th {
+      padding: 4px 0;
+    }
+    td:before {
+      content: "Comum · ";
+    }
+    td:last-child:before {
+      content: "Lab · ";
+      color: inherit;
+      margin: 0;
+    }
+  }
+</style>

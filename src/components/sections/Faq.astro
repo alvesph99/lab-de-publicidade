@@ -1,0 +1,132 @@
+---
+const faq = [
+  [
+    "Quanto custa trabalhar com a Lab?",
+    "Depende do escopo e do momento do negócio. No diagnóstico a gente desenha a proposta com números claros.",
+  ],
+  [
+    "Em quanto tempo vejo resultado?",
+    "Sites e identidade têm prazo fechado de 6 a 10 semanas. Mídia paga costuma mostrar tendência em 30 a 45 dias e consistência entre 90 e 120. Combinamos metas por fase, sem promessa mágica.",
+  ],
+  [
+    "Preciso de contrato de fidelidade?",
+    "Projetos têm escopo fechado. Nos contratos recorrentes, definimos o prazo na proposta de acordo com o ciclo de estratégia e medição.",
+  ],
+  [
+    "Vocês atendem qualquer segmento?",
+    "Atendemos negócios que precisam de posicionamento e têm intenção de crescer. Se não fizer sentido para os dois lados, a gente diz no diagnóstico.",
+  ],
+  [
+    "Quem vai trabalhar no meu projeto?",
+    "Montamos o time de acordo com o escopo. Na proposta, mostramos quem cuida de cada etapa.",
+  ],
+  [
+    "Como funciona o diagnóstico?",
+    "45 minutos por vídeo. Você conta o contexto, a gente faz as perguntas difíceis e sai com um caminho recomendado, mesmo que você não feche conosco.",
+  ],
+  [
+    "A verba de anúncios está inclusa?",
+    "Não. A verba vai direto da sua conta para Google e Meta. Nosso trabalho é gerenciá-la com transparência.",
+  ],
+];
+---
+
+<!-- TODO:CLIENTE confirmar equipe e condições comerciais -->
+<section
+  id="faq"
+  class="wrap block"
+  aria-labelledby="questions"
+  data-motion="slot-faq"
+>
+  <p class="eyebrow">[07] Dúvidas</p>
+  <h2 id="questions">
+    O que normalmente <span>perguntam antes de começar.</span>
+  </h2>
+  {faq.map(([q, a], i) => (
+    <article>
+      <h3>
+        <button id={"q" + i} aria-expanded="false" aria-controls={"a" + i}>
+          {q}
+          <span aria-hidden="true">+</span>
+        </button>
+      </h3>
+      <div role="region" aria-labelledby={"q" + i} id={"a" + i}>
+        <div>
+          <p class="lead">{a}</p>
+        </div>
+      </div>
+    </article>
+  ))}
+</section>
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(([name, text]) => ({
+      "@type": "Question",
+      name,
+      acceptedAnswer: { "@type": "Answer", text },
+    })),
+  })}
+/>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("#faq button");
+  buttons.forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        const open = btn.ariaExpanded === "false";
+        buttons.forEach((b) => {
+          b.ariaExpanded = String(open && b === btn);
+        });
+        if (open)
+          document.dispatchEvent(
+            new CustomEvent("faq_open", { detail: btn.id }),
+          );
+      }),
+  );
+</script>
+<style>
+  article {
+    border-top: 1px solid var(--line);
+  }
+  button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 24px;
+    padding: 24px 0;
+    font-weight: 500;
+    font-size: clamp(21px, 2.2vw, 32px);
+  }
+  span[aria-hidden] {
+    font-weight: 300;
+    font-size: 40px;
+    transition: transform var(--move);
+  }
+  [aria-expanded="true"] span {
+    transform: rotate(45deg);
+    color: var(--pink);
+  }
+  [role="region"] {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--move),
+      visibility var(--move);
+  }
+  article:has([aria-expanded="true"]) [role="region"] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  [role="region"] > div {
+    overflow: hidden;
+  }
+  .lead {
+    padding-bottom: 32px;
+    color: var(--cream-70);
+  }
+</style>

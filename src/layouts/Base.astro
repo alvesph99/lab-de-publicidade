@@ -1,0 +1,67 @@
+---
+import "@fontsource-variable/bricolage-grotesque/index.css";
+import "@fontsource-variable/geist/index.css";
+import "@fontsource-variable/geist-mono/index.css";
+import display from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+const title = "Labdepublicidade | Agência de estratégia, design e performance";
+const description =
+  "Estratégia de marca, design, sites, conteúdo e mídia paga em um só time. Agende um diagnóstico com a Lab de Publicidade.";
+const url = Astro.site!.href;
+const image = new URL("/og.jpg", url).href;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link
+      rel="preload"
+      href={display}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple.png" />
+    <link rel="canonical" href={url} />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={image} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        name: "Labdepublicidade",
+        url,
+        image,
+        areaServed: "Brasil",
+        sameAs: ["https://www.instagram.com/labdepublicidade/"],
+      })}
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+<script>
+  import "../scripts/analytics";
+  if (
+    matchMedia(
+      "(min-width:900px) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
+    ).matches
+  ) {
+    const load = () => import("../scripts/motion/index");
+    if ("requestIdleCallback" in window)
+      requestIdleCallback(load, { timeout: 1800 });
+    else setTimeout(load, 500);
+  }
+</script>

@@ -1,0 +1,125 @@
+---
+import Button from "../ui/Button.astro";
+const offers = [
+  [
+    "Fundação",
+    "Projeto fechado · 6 a 10 semanas",
+    "Para quem precisa arrumar a casa antes de investir em tráfego.",
+    "Diagnóstico e estratégia de marca|Posicionamento e mensagem|Identidade visual e guia de marca|Site ou landing page de alta conversão|Estrutura de tracking e presença digital",
+    "Quero a Fundação",
+  ],
+  [
+    "Tração",
+    "Recorrente · gestão mensal",
+    "Para quem já tem base e quer previsibilidade de demanda.",
+    "Gestão de Google Ads e Meta Ads|Criativos e páginas de campanha|Funil, leads e otimização contínua|Relatório mensal e reunião de resultados|Estratégia de conteúdo de apoio",
+    "Quero Tração",
+  ],
+  [
+    "Parceria Lab",
+    "Recorrente · time dedicado",
+    "Para quem quer uma agência inteira trabalhando como departamento de marketing.",
+    "Tudo de Fundação e Tração|Social media, conteúdo e audiovisual|Direção criativa contínua|Reunião semanal e plano trimestral|Acesso direto aos sócios",
+    "Conversar sobre Parceria",
+  ],
+];
+---
+
+<section
+  class="block wrap"
+  id="parcerias"
+  aria-labelledby="offers"
+  data-motion="slot-offers"
+>
+  <p class="eyebrow">[03] Como contratar</p>
+  <h2 id="offers">
+    Três jeitos de trabalhar <span>com a Lab.</span>
+  </h2>
+  <p class="lead intro">
+    Cada negócio está num momento. Você escolhe por onde começar, e a gente
+    desenha o resto junto.
+  </p>
+  <!-- TODO:CLIENTE preços, prazo mínimo e destaque de Tração -->
+  <div class="offers">
+    {offers.map(([title, period, lead, list, cta]) => (
+      <article>
+        <h3>{title}</h3>
+        <span class="mono">{period}</span>
+        <p>{lead}</p>
+        <ul>
+          {list.split("|").map((t) => (
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M1 8l4 4L15 2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+              {t}
+            </li>
+          ))}
+        </ul>
+        <p>Investimento sob proposta</p>
+        <Button offer={title}>{cta}</Button>
+      </article>
+    ))}
+  </div>
+  <p class="note">
+    Não sabe qual faz sentido? O <strong>diagnóstico</strong> de 45 minutos
+    resolve. <a href="#contato">Agendar agora ↗</a>
+  </p>
+</section>
+<style>
+  .offers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+    gap: var(--gap);
+  }
+  article {
+    border-top: 3px solid var(--line);
+    background: var(--ink-2);
+    display: flex;
+    flex-direction: column;
+    padding: 32px var(--gap);
+    gap: 24px;
+    transition: transform var(--move);
+  }
+  article:hover,
+  article:nth-child(2) {
+    border-color: var(--pink);
+  }
+  article:hover {
+    transform: translateY(-2px);
+  }
+  .mono,
+  ul {
+    color: var(--cream-70);
+  }
+  ul {
+    margin-bottom: auto;
+    font-size: 15px;
+  }
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  svg {
+    width: 14px;
+    flex: none;
+    color: var(--pink);
+  }
+  .note {
+    margin: 32px auto;
+    text-align: center;
+    max-width: none;
+  }
+  a {
+    display: inline-block;
+    padding: 12px;
+    text-decoration: underline;
+  }
+</style>

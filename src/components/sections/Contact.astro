@@ -1,0 +1,176 @@
+---
+import Button from "../ui/Button.astro";
+import { fields, needs, budgets, whats } from "../../lead";
+---
+
+<section
+  class="light block"
+  id="contato"
+  aria-labelledby="contact"
+  data-motion="slot-contact"
+>
+  <div class="wrap">
+    <p class="eyebrow">[08] Vamos conversar</p>
+    <h2 id="contact">
+      O que sua marca <span>precisa comunicar?</span>
+    </h2>
+    <div class="columns">
+      <div>
+        <p class="lead">
+          Conte sobre o negócio e o desafio. Respondemos em até{" "}
+          <strong>1 dia útil</strong> com os próximos passos. Se fizer sentido,
+          marcamos o diagnóstico.
+        </p>
+        <a href={whats}>WhatsApp ↗</a>
+        <br />
+        <a href="https://www.instagram.com/labdepublicidade/">
+          @labdepublicidade ↗
+        </a>
+      </div>
+      <!-- TODO:CLIENTE e-mail e faixas de investimento -->
+      <form action="/api/lead" method="post">
+        <input type="hidden" name="parceria" />
+        <label hidden>
+          Não preencha
+          <input name="website" autocomplete="off" tabindex="-1" />
+        </label>
+        {fields.map(([key, label, type, autocomplete]) => (
+          <label>
+            {label} *
+            <input
+              name={key}
+              type={type}
+              autocomplete={autocomplete}
+              required
+              maxlength="180"
+              aria-describedby={key + "-error"}
+            />
+            <small id={key + "-error"}></small>
+          </label>
+        ))}
+        {[needs, budgets].map((options, i) => {
+          const key = i ? "investimento" : "necessidade";
+          return (
+            <fieldset>
+              <legend>
+                {i ? "Investimento mensal estimado" : "O que você precisa?"} *
+              </legend>
+              {options.map((option) => (
+                <label>
+                  <input
+                    type={i ? "radio" : "checkbox"}
+                    name={key}
+                    value={option}
+                    aria-describedby={key + "-error"}
+                  />
+                  <span>{option}</span>
+                </label>
+              ))}
+              <small id={key + "-error"}></small>
+            </fieldset>
+          );
+        })}
+        <label>
+          Conte o desafio (opcional)
+          <textarea rows="3" name="desafio" maxlength="2000"></textarea>
+          <small id="desafio-error"></small>
+        </label>
+        <p>
+          Usamos seus dados para responder ao pedido.{" "}
+          <a href="#privacidade">Privacidade</a>
+        </p>
+        <Button submit>Enviar e agendar diagnóstico</Button>
+        <p role="status" aria-live="polite"></p>
+        <a class="fallback" href={whats}>
+          Prefere WhatsApp? Chame agora →
+        </a>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+  import "../../scripts/form";
+</script>
+<style>
+  .columns {
+    margin-top: 64px;
+  }
+  .lead {
+    margin-bottom: 32px;
+    max-width: 36ch;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  form {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+  fieldset {
+    border: none;
+    min-width: 0;
+  }
+  legend {
+    margin-bottom: 12px;
+  }
+  label,
+  legend {
+    font-weight: 550;
+  }
+  label > input:not([type="radio"], [type="checkbox"]),
+  textarea {
+    width: 100%;
+    display: block;
+    min-height: 56px;
+    border-bottom: 1px solid;
+    resize: vertical;
+  }
+  fieldset label {
+    display: inline-block;
+    margin: 0 6px 8px 0;
+  }
+  fieldset input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+  }
+  span:not(h2 span) {
+    display: block;
+    border: 1px solid;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 400;
+  }
+  input:focus-visible + span {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
+  }
+  input:checked + span {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  input:checked + span:before {
+    content: "✓ ";
+  }
+  small {
+    display: block;
+    font-weight: 600;
+  }
+  form p {
+    font-size: 15px;
+  }
+  form :global(.btn) {
+    font-size: 16px;
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  :global(.btn[hidden]) {
+    display: none;
+  }
+</style>

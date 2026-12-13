@@ -1,0 +1,22 @@
+:root {
+  --ink: #0a0a0a;
+  --ink-2: #111;
+  --ink-3: #181818;
+  --cream: #f1e4cf;
+  --cream-70: rgb(241 228 207 /0.7);
+  --cream-45: rgb(241 228 207 /0.45);
+  --line: rgb(241 228 207 /0.16);
+  --line-ink: rgb(10 10 10 /0.2);
+  --pink: #ed1764;
+  --pink-press: #c90f52;
+  --display: "Bricolage Grotesque Variable", sans-serif;
+  --mono: "Geist Mono Variable", monospace;
+  --gap: clamp(16px, 2vw, 24px);
+  --gutter: clamp(20px, 4vw, 64px);
+  --space: clamp(96px, 10vw, 160px);
+  --h2: clamp(40px, 6.4vw, 96px);
+  --h3: clamp(24px, 2.6vw, 36px);
+  --lead: clamp(18px, 1.5vw, 22px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --move: 400ms var(--ease);
+}

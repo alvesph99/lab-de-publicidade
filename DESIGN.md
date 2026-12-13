@@ -1,0 +1,2 @@
+# Reação Criativa
+A direção segue a colagem fornecida e o símbolo do site anterior. Preto, creme, rosa e retícula de impressão. Bricolage Grotesque em dois pesos para separar a promessa da continuação, Geist para leitura e Geist Mono para orientação. Tokens em src/styles/tokens.css. As duas superfícies claras sinalizam comparação e contato. Movimento opcional, sem esconder conteúdo de quem prefere menos animação.

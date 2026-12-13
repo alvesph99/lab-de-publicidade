@@ -1,0 +1,161 @@
+---
+import { Picture } from "astro:assets";
+import processPhoto from "../../assets/processo.jpg";
+const rows = [
+  [
+    "Posicionamento e estratégia",
+    "Descobrimos o que sua marca precisa dizer, para quem e por que isso vale mais.",
+    "Diagnóstico|Estratégia de marca|Planejamento",
+  ],
+  [
+    "Marca e design",
+    "Identidade que sustenta preço alto e se reconhece em qualquer tela.",
+    "Identidade visual|Direção de arte|Design de peças",
+  ],
+  [
+    "Sites e experiências web",
+    "Sites rápidos, bonitos e feitos para converter, não só para existir.",
+    "Web design|Frontend|Landing pages|SEO local",
+  ],
+  [
+    "Mídia e performance",
+    "Anúncios que levam a pessoa certa até a oferta certa, com número na mesa.",
+    "Google Ads|Meta Ads|Leads|Conversão",
+  ],
+  [
+    "Conteúdo e social media",
+    "Presença constante com conteúdo que tem ponto de vista, não calendário preenchido.",
+    "Social media|Roteiros|Audiovisual|Eventos",
+  ],
+];
+---
+
+<section
+  id="servicos"
+  aria-labelledby="services"
+  data-motion="slot-services"
+  class="block dark"
+>
+  <div class="wrap">
+    <p class="eyebrow">[02] Serviços</p>
+    <h2 id="services">
+      O que a gente resolve <span>(com um time só).</span>
+    </h2>
+    <p class="lead intro">
+      Um único time cuida do que normalmente exige três fornecedores que não
+      conversam entre si.
+    </p>
+    <div class="services">
+      {rows.map(([name, desc, tags], i) => (
+        <details name="service">
+          <summary>
+            <span class="mono">0{i + 1}</span>
+            <strong>{name}</strong>
+            <span class="desc">{desc}</span>
+          </summary>
+          <div class="tags">
+            <p>{desc}</p>
+            {tags.split("|").map((t) => (
+              <span>{t}</span>
+            ))}
+          </div>
+        </details>
+      ))}
+      <div class="preview">
+        <Picture
+          src={processPhoto}
+          formats={["avif", "webp"]}
+          width={480}
+          loading="lazy"
+          alt=""
+        />
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .services {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 5% 41% 1fr auto;
+    align-items: center;
+    gap: var(--gap);
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:after {
+    content: "↗";
+    font-size: 32px;
+    transition: transform var(--move);
+  }
+  [open] summary:after {
+    transform: rotate(90deg);
+  }
+  strong {
+    font: 700 var(--h3)/1.05 var(--display);
+    letter-spacing: -0.03em;
+  }
+  summary:hover strong,
+  [open] strong {
+    color: var(--pink);
+  }
+  .desc {
+    color: var(--cream-70);
+    max-width: 40ch;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 32px;
+  }
+  .tags span {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 12px var(--mono);
+  }
+  .tags p,
+  .preview,
+  .desc {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    .desc {
+      display: block;
+    }
+    .preview {
+      position: absolute;
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      width: 200px;
+      opacity: 0;
+      display: block;
+      transition: opacity var(--move);
+    }
+    .preview :global(img) {
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      filter: grayscale(1);
+    }
+  }
+  @media (max-width: 899px) {
+    summary {
+      grid-template-columns: auto 1fr auto;
+    }
+    .tags p {
+      display: block;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+  }
+</style>

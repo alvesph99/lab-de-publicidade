@@ -1,0 +1,118 @@
+---
+const steps = [
+  [
+    "Investigar",
+    "Imersão no negócio, no mercado, no público e no que já foi tentado.",
+    "Diagnóstico e mapa de oportunidades",
+  ],
+  [
+    "Posicionar",
+    "Decidimos o que dizer, para quem e com qual argumento de valor.",
+    "Estratégia, mensagem e direção criativa",
+  ],
+  [
+    "Construir",
+    "Marca, site, campanhas e conteúdo, em formatos que fazem sentido para o objetivo.",
+    "Entregas aprovadas por etapa",
+  ],
+  [
+    "Escalar",
+    "Medimos, aprendemos e ajustamos. O que funciona ganha investimento.",
+    "Relatórios e plano dos próximos ciclos",
+  ],
+];
+---
+
+<section
+  id="metodo"
+  class="dark block"
+  aria-labelledby="method"
+  data-motion="slot-method"
+>
+  <div class="wrap columns">
+    <div class="head">
+      <p class="eyebrow">[05] Método</p>
+      <h2 id="method">
+        Pensar também é fazer. <span>Sem fórmula pronta.</span>
+      </h2>
+      <p>
+        Quatro movimentos, adaptados a cada projeto. Você sabe sempre onde
+        estamos e o que vem depois.
+      </p>
+      <div class="mask" aria-hidden="true">
+        <b>01</b>
+      </div>
+    </div>
+    <div class="steps">
+      <i></i>
+      {steps.map(([name, desc, result], i) => (
+        <article>
+          <h3>
+            <span>0{i + 1} / </span>
+            {name}
+          </h3>
+          <p class="lead">{desc}</p>
+          <p>
+            Você recebe
+            <br />
+            <strong>{result}</strong>
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  h2 {
+    font-size: clamp(40px, 5vw, 72px);
+  }
+  .mask {
+    display: none;
+    overflow: hidden;
+  }
+  b {
+    display: block;
+    color: var(--pink);
+    font: 800 min(18vw, 28vh)/0.9 var(--display);
+    letter-spacing: -0.07em;
+  }
+  article {
+    border-top: 1px solid var(--line);
+    padding: 48px 0;
+    display: grid;
+    align-content: center;
+    gap: 24px;
+  }
+  span:not(h2 span) {
+    color: var(--pink);
+  }
+  @media (min-width: 900px) and (pointer: fine) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .head {
+      align-self: start;
+      position: sticky;
+      top: 12vh;
+    }
+    .mask {
+      display: block;
+      margin-top: 32px;
+    }
+    .steps {
+      position: relative;
+      border-left: 1px solid var(--line);
+    }
+    i {
+      position: absolute;
+      inset: 0 auto 0 -1px;
+      width: 2px;
+      background: var(--pink);
+      transform-origin: top;
+    }
+    article {
+      min-height: 80svh;
+      padding-left: 48px;
+    }
+    h3 span {
+      display: none;
+    }
+  }
+</style>
