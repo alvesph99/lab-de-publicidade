@@ -38,7 +38,6 @@ media.add("(prefers-reduced-motion:no-preference)", () => {
     });
   }
   gsap.from(".offers article", {
-    y: 60,
     opacity: 0,
     duration: 0.9,
     stagger: 0.12,
