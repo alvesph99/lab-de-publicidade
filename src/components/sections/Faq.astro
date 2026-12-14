@@ -38,10 +38,13 @@ const faq = [
   aria-labelledby="questions"
   data-motion="slot-faq"
 >
-  <p class="eyebrow">[07] Dúvidas</p>
-  <h2 id="questions">
-    O que normalmente <span>perguntam antes de começar.</span>
-  </h2>
+  <div class="faq-heading">
+    <p class="eyebrow">[07] Dúvidas</p>
+    <h2 id="questions">
+      O que normalmente <span>perguntam antes de começar.</span>
+    </h2>
+  </div>
+  <div class="faq-list">
   {faq.map(([q, a], i) => (
     <article>
       <h3>
@@ -57,6 +60,7 @@ const faq = [
       </div>
     </article>
   ))}
+  </div>
 </section>
 <script
   type="application/ld+json"
@@ -87,6 +91,27 @@ const faq = [
   );
 </script>
 <style>
+  .faq-list {
+    min-width: 0;
+  }
+  @media (min-width: 1024px) {
+    section {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+      gap: clamp(40px, 5vw, 80px);
+    }
+    h2 {
+      font-size: clamp(40px, 4.2vw, 64px);
+      margin-bottom: 0;
+    }
+  }
+  @media (min-width: 1024px) and (min-height: 650px) {
+    .faq-heading {
+      position: sticky;
+      top: 112px;
+    }
+  }
   article {
     border-top: 1px solid var(--line);
   }
