@@ -108,7 +108,7 @@ const faq = [
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--cream);
+    background: var(--pink);
     clip-path: inset(100% 0 0);
     transition: clip-path var(--move);
   }
@@ -125,7 +125,18 @@ const faq = [
   }
   [aria-expanded="true"] span {
     transform: rotate(45deg);
-    color: var(--pink);
+    color: var(--ink);
+  }
+  article:has([aria-expanded="true"]) {
+    background: var(--pink);
+    color: var(--ink);
+  }
+  article:has([aria-expanded="true"]) .lead {
+    color: var(--ink);
+  }
+  button[aria-expanded="true"]:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: -4px;
   }
   [role="region"] {
     display: grid;

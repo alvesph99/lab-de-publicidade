@@ -25,7 +25,9 @@ import { whats } from "../../lead";
         <span>São Paulo, Brasil</span>
       </div>
     </div>
-    <p class="wordmark">Lab de Publicidade</p>
+    <div class="wordmark-reveal">
+      <p class="wordmark">Lab de Publicidade</p>
+    </div>
   </div>
 </footer>
 {import.meta.env.PUBLIC_GTM_ID && (
@@ -106,14 +108,50 @@ import { whats } from "../../lead";
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  .wordmark-reveal {
+    position: relative;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+  .wordmark-reveal::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 28%;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    -webkit-mask-image: linear-gradient(transparent 0%, rgb(0 0 0 / 0.35) 55%, black 100%);
+    mask-image: linear-gradient(transparent 0%, rgb(0 0 0 / 0.35) 55%, black 100%);
+  }
   .wordmark {
     white-space: nowrap;
     font: 700 clamp(28px, 9.1vw, 180px)/1 var(--display);
     letter-spacing: -0.04em;
     color: rgb(241 228 207 / 0.4);
     max-width: none;
-    margin-top: 40px;
+    margin: 0;
     text-align: center;
+    text-shadow: 0 2px 8px rgb(10 10 10 / 0.12);
+    /* Trace the composited silhouette, without exposing overlapping glyph paths. */
+    filter:
+      drop-shadow(0 -0.6px 0 rgb(241 228 207 / 0.4))
+      drop-shadow(0 0.6px 0 rgb(10 10 10 / 0.35));
+  }
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .wordmark {
+      background: linear-gradient(
+        165deg,
+        rgb(241 228 207 / 0.6) 0%,
+        rgb(241 228 207 / 0.28) 44%,
+        rgb(241 228 207 / 0.48) 52%,
+        rgb(241 228 207 / 0.3) 60%,
+        rgb(241 228 207 / 0.2) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
   }
   a,
   .contact > span,
@@ -148,6 +186,8 @@ import { whats } from "../../lead";
       line-height: 0.95;
       text-align: left;
       max-width: 10ch;
+    }
+    .wordmark-reveal {
       margin-top: 48px;
     }
   }
@@ -165,3 +205,35 @@ import { whats } from "../../lead";
     border: 1px solid;
   }
 </style>
+<script>
+  const footer = document.querySelector<HTMLElement>("footer[data-motion=slot-footer]")!;
+  const wordmark = footer.querySelector<HTMLElement>(".wordmark")!;
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  let frame = 0;
+
+  function renderReveal() {
+    frame = 0;
+    if (!motion.matches) {
+      wordmark.style.removeProperty("transform");
+      wordmark.style.removeProperty("letter-spacing");
+      return;
+    }
+    const rect = footer.getBoundingClientRect();
+    const distance = Math.max(0, rect.bottom - innerHeight);
+    const range = Math.min(rect.height * 0.55, innerHeight * 0.4);
+    const progress = Math.max(0, Math.min(1, 1 - distance / range));
+    wordmark.style.transform = `translateY(${(1 - progress) * 110}%)`;
+    wordmark.style.letterSpacing = `${0.08 - progress * 0.12}em`;
+  }
+
+  function updateReveal() {
+    if (!frame) frame = requestAnimationFrame(renderReveal);
+  }
+
+  addEventListener("scroll", updateReveal, { passive: true });
+  addEventListener("resize", updateReveal);
+  motion.addEventListener("change", updateReveal);
+  new ResizeObserver(updateReveal).observe(footer);
+  document.fonts.ready.then(updateReveal);
+  renderReveal();
+</script>
