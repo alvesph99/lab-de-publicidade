@@ -47,7 +47,7 @@ import { whats } from "../../lead";
     overflow: hidden;
     border-radius: 24px;
     padding: 48px 28px 24px;
-    background: radial-gradient(ellipse at 75% 115%, var(--pink) 0%, rgb(237 23 100 / 0.55) 22%, transparent 65%), var(--ink-2);
+    background: var(--ink) url("../../assets/footer-gradient.svg") 66% bottom / cover no-repeat;
   }
   .top {
     display: flex;
@@ -126,7 +126,7 @@ import { whats } from "../../lead";
   }
   .wordmark {
     white-space: nowrap;
-    font: 700 clamp(28px, 9.1vw, 180px)/1 var(--display);
+    font: 700 clamp(32px, 10vw, 196px)/1 var(--display);
     letter-spacing: -0.04em;
     color: rgb(241 228 207 / 0.4);
     max-width: none;
@@ -182,7 +182,7 @@ import { whats } from "../../lead";
     }
     .wordmark {
       white-space: normal;
-      font-size: clamp(40px, 13vw, 78px);
+      font-size: clamp(44px, 14vw, 84px);
       line-height: 0.95;
       text-align: left;
       max-width: 10ch;
@@ -216,6 +216,7 @@ import { whats } from "../../lead";
     if (!motion.matches) {
       wordmark.style.removeProperty("transform");
       wordmark.style.removeProperty("letter-spacing");
+      wordmark.style.removeProperty("opacity");
       return;
     }
     const rect = footer.getBoundingClientRect();
@@ -224,6 +225,7 @@ import { whats } from "../../lead";
     const progress = Math.max(0, Math.min(1, 1 - distance / range));
     wordmark.style.transform = `translateY(${(1 - progress) * 110}%)`;
     wordmark.style.letterSpacing = `${0.08 - progress * 0.12}em`;
+    wordmark.style.opacity = String(progress);
   }
 
   function updateReveal() {
