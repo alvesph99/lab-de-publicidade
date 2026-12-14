@@ -97,9 +97,26 @@ const faq = [
     justify-content: space-between;
     text-align: left;
     gap: 24px;
-    padding: 24px 0;
+    padding: 24px var(--gap);
     font-weight: 500;
     font-size: clamp(21px, 2.2vw, 32px);
+    position: relative;
+    isolation: isolate;
+  }
+  button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--cream);
+    clip-path: inset(100% 0 0);
+    transition: clip-path var(--move);
+  }
+  button:is(:hover, :focus-visible)::before {
+    clip-path: inset(0);
+  }
+  button:is(:hover, :focus-visible) {
+    color: var(--ink);
   }
   span[aria-hidden] {
     font-weight: 300;
@@ -126,6 +143,7 @@ const faq = [
     overflow: hidden;
   }
   .lead {
+    padding-inline: var(--gap);
     padding-bottom: 32px;
     color: var(--cream-70);
   }

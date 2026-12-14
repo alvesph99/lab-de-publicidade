@@ -2,32 +2,31 @@
 import { whats } from "../../lead";
 ---
 
-<footer class="wrap mono" data-motion="slot-footer">
-  <div>
-    <img src="/lab.webp" alt="" width="80" height="83" /> Reação Criativa
+<footer data-motion="slot-footer">
+  <div class="panel">
+    <div class="top">
+      <nav aria-label="Navegação do rodapé">
+        <a href="#inicio">Início</a>
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Vamos conversar</a>
+      </nav>
+      <div class="contact">
+        <div class="socials">
+          <a href={whats} aria-label="WhatsApp da Lab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.3 7.5c-.8.2-1 1.2-.7 2.2.8 2.7 3 4.9 5.7 5.7 1 .3 2 .1 2.2-.7l.3-1.1-2.6-1.2-.8 1c-1.6-.6-2.8-1.8-3.4-3.4l1-.8-1.2-2.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/labdepublicidade/" aria-label="Instagram da Lab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+        <a href={whats}>(11) 94050-9692</a>
+        <a href="https://www.instagram.com/labdepublicidade/">@labdepublicidade</a>
+        <span>São Paulo, Brasil</span>
+      </div>
+    </div>
+    <p class="wordmark">Lab de Publicidade</p>
   </div>
-  <strong aria-hidden="true"></strong>
-  <div>
-    © 2027 Labdepublicidade
-    <a href="https://www.instagram.com/labdepublicidade/">Instagram</a>
-    <a href={whats}>WhatsApp</a>
-    <a href="#privacidade">Política de privacidade</a>
-    <a href="#inicio">Voltar ao topo ↑</a>
-  </div>
-  <details id="privacidade">
-    <summary>Privacidade e uso dos dados</summary>
-    <p>
-      Usamos seus dados de contato, respostas e origem da visita para avaliar o
-      projeto e responder ao pedido. O envio pode passar por provedores de
-      hospedagem e integração. Você pode pedir acesso, correção ou exclusão pelo
-      WhatsApp da Lab. Links externos seguem as políticas dos respectivos
-      serviços.
-    </p>
-    {import.meta.env.PUBLIC_GTM_ID && (
-      <button id="manage">Rever consentimento de marketing</button>
-    )}
-  </details>
-  <p>Fotos do acervo do site anterior da Lab · Colagem criada com IA</p>
 </footer>
 {import.meta.env.PUBLIC_GTM_ID && (
   <aside hidden aria-label="Consentimento">
@@ -38,33 +37,88 @@ import { whats } from "../../lead";
 )}
 <style>
   footer {
-    padding: 64px 0 32px;
+    padding: 0 12px 12px;
+    font-size: 14px;
   }
-  div {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--gap);
-  }
-  img {
-    width: 80px;
-  }
-  strong:before {
-    content: "LAB DE PUBLICIDADE";
-  }
-  strong {
-    display: block;
-    white-space: nowrap;
-    font: 800 min(10.35vw, 153px)/0.84 var(--display);
-    letter-spacing: -0.065em;
-    opacity: 0.09;
+  .panel {
+    position: relative;
     overflow: hidden;
-    margin: 48px 0;
+    border-radius: 24px;
+    padding: 48px 28px 24px;
+    background: radial-gradient(ellipse at 75% 115%, var(--pink) 0%, rgb(237 23 100 / 0.55) 22%, transparent 65%), var(--ink-2);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 320px;
+  }
+  nav,
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nav {
+    font-size: 16px;
+  }
+  .contact {
+    align-items: flex-end;
+    text-align: right;
+    color: var(--cream-70);
+    font-size: 13px;
+  }
+  .socials {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+    color: var(--cream);
+  }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background-image: none;
+    transition: color 180ms var(--ease);
+  }
+  .socials a:is(:hover, :focus-visible) {
+    color: var(--pink);
+    text-decoration: none;
+  }
+  .socials svg {
+    transition: transform 180ms var(--ease);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .socials a:is(:hover, :focus-visible) svg {
+      transform: translateY(-3px) scale(1.18);
+    }
+    .socials a:active svg {
+      transform: scale(0.95);
+    }
+  }
+  svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .wordmark {
+    white-space: nowrap;
+    font: 700 clamp(28px, 9.1vw, 180px)/1 var(--display);
+    letter-spacing: -0.04em;
+    color: rgb(241 228 207 / 0.4);
+    max-width: none;
+    margin-top: 40px;
+    text-align: center;
   }
   a,
-  summary,
+  .contact > span,
   button {
-    padding: 14px 0;
+    padding: 10px 0;
     cursor: pointer;
   }
   p {
@@ -73,8 +127,29 @@ import { whats } from "../../lead";
     text-transform: none;
     line-height: 1.6;
   }
-  details {
-    margin-bottom: 16px;
+  @media (max-width: 600px) {
+    .panel {
+      border-radius: 16px;
+      padding: 32px 20px 24px;
+    }
+    .top {
+      min-height: 240px;
+      gap: 24px;
+    }
+    nav {
+      font-size: 14px;
+    }
+    .contact {
+      font-size: 11px;
+    }
+    .wordmark {
+      white-space: normal;
+      font-size: clamp(40px, 13vw, 78px);
+      line-height: 0.95;
+      text-align: left;
+      max-width: 10ch;
+      margin-top: 48px;
+    }
   }
   aside {
     position: fixed;
@@ -90,11 +165,3 @@ import { whats } from "../../lead";
     border: 1px solid;
   }
 </style>
-<script>
-  const privacy = document.querySelector("details#privacidade")!;
-  document
-    .querySelectorAll('a[href="#privacidade"]')
-    .forEach((a) =>
-      a.addEventListener("click", () => privacy.setAttribute("open", "")),
-    );
-</script>

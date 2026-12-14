@@ -42,7 +42,7 @@ footer a {
   transition: background-size var(--move);
 }
 header nav a.mono:hover,
-footer a:hover {
+footer a:not(.btn):hover {
   background-size: 100% 1px;
   text-decoration: none;
 }

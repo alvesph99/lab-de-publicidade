@@ -1,0 +1,33 @@
+---
+import Button from "../ui/Button.astro";
+import { whats } from "../../lead";
+---
+
+<section class="block" aria-labelledby="whatsapp-cta">
+  <div class="wrap">
+    <h2 id="whatsapp-cta">
+      Uma boa conversa <span>pode mudar o próximo passo.</span>
+    </h2>
+    <p class="lead">
+      Prefere falar direto com a gente? Conte o que sua marca precisa pelo WhatsApp.
+    </p>
+    <Button href={whats}>Conversar no WhatsApp</Button>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  h2 {
+    max-width: 18ch;
+  }
+  p {
+    max-width: 45ch;
+    margin-bottom: 32px;
+    color: var(--cream-70);
+  }
+</style>
