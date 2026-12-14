@@ -33,6 +33,19 @@ a:not(.btn):hover {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+header nav a.mono,
+footer a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: left calc(100% - 9px);
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size var(--move);
+}
+header nav a.mono:hover,
+footer a:hover {
+  background-size: 100% 1px;
+  text-decoration: none;
+}
 :focus-visible {
   outline: 2px solid var(--pink);
   outline-offset: 4px;
