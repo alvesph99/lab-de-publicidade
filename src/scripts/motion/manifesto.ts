@@ -26,7 +26,7 @@ export function manifesto() {
     if (word.closest("b"))
       tl.to(
         word,
-        { color: "var(--pink)", duration: 0.14, repeat: 1, yoyo: true },
+        { color: "var(--pink)", duration: 0.14 },
         i * 0.1 + 0.1,
       );
   });
