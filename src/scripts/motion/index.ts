@@ -91,12 +91,13 @@ media.add("(pointer:fine) and (prefers-reduced-motion:no-preference)", () => {
   function move(e: PointerEvent) {
     if (!dot.isConnected) document.body.append(dot);
     const view = (e.target as Element).closest("#trabalhos summary");
-    dot.classList.toggle("view", !!view);
+    const action = (e.target as Element).closest<HTMLElement>("[data-cursor-label]");
+    dot.classList.toggle("view", !!view || !!action);
     const label = view
       ? view.parentElement?.hasAttribute("open")
         ? "Fechar"
         : "Ver"
-      : "";
+      : action?.dataset.cursorLabel ?? "";
     if (dot.textContent !== label) dot.textContent = label;
     dot.style.translate = e.clientX - 36 + "px " + (e.clientY - 36) + "px";
   }

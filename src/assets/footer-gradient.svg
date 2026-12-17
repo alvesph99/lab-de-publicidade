@@ -1,11 +1,22 @@
 <svg width="1920" height="700" viewBox="0 0 1920 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1072_5)">
 <rect width="1920" height="700" fill="#111111"/>
-<rect width="1920" height="700" fill="url(#paint0_radial_1070_2)"/>
+<g filter="url(#filter0_f_1072_5)">
+<ellipse cx="1343.03" cy="659.927" rx="952.173" ry="272.242" transform="rotate(-6.91672 1343.03 659.927)" fill="url(#paint0_radial_1072_5)"/>
+</g>
+</g>
 <defs>
-<radialGradient id="paint0_radial_1070_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1315 813.5) rotate(81.5134) scale(897.831 1688.51)">
-<stop stop-color="#D5306B"/>
-<stop offset="0.110577" stop-color="#D5306B" stop-opacity="0.8"/>
-<stop offset="0.841346" stop-color="#460445" stop-opacity="0"/>
+<filter id="filter0_f_1072_5" x="-16.7939" y="-47.7285" width="2719.65" height="1415.31" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="207" result="effect1_foregroundBlur_1072_5"/>
+</filter>
+<radialGradient id="paint0_radial_1072_5" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1343.03 659.928) scale(952.173 272.242)">
+<stop offset="0.278846" stop-color="#ED1764"/>
+<stop offset="1" stop-color="#ED1764"/>
 </radialGradient>
+<clipPath id="clip0_1072_5">
+<rect width="1920" height="700" fill="white"/>
+</clipPath>
 </defs>
 </svg>

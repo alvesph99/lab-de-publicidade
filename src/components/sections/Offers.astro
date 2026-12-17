@@ -68,7 +68,7 @@ const offers = [
   </div>
   <p class="note">
     Não sabe qual faz sentido? O <strong>diagnóstico</strong> de 45 minutos
-    resolve. <a href="#contato">Agendar agora ↗</a>
+    resolve. <a href="#contato" data-cursor-label="Agendar">Agendar agora ↗</a>
   </p>
 </section>
 <style>
@@ -121,5 +121,9 @@ const offers = [
     display: inline-block;
     padding: 12px;
     text-decoration: underline;
+  }
+  a,
+  a:hover {
+    text-underline-offset: 5px;
   }
 </style>

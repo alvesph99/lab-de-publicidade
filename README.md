@@ -46,6 +46,12 @@ Configure as variáveis no projeto da Vercel antes de rodar o build de produçã
 
 ## Devlog
 
+### 17 de dezembro de 2026 — Ajustes de navegação e interação
+
+- **Serviços.** A abertura e o fechamento dos cards têm uma transição suave em navegadores compatíveis, respeitando a preferência por movimento reduzido. As tags ficaram maiores e se adaptam a telas estreitas.
+- **Agendamento.** O link mantém o sublinhado fixo e usa o cursor existente para apresentar a ação “Agendar” em dispositivos compatíveis.
+- **Página.** A seção de contratação aparece após os diferenciais, e o gradiente do rodapé foi atualizado.
+
 ### 13 de dezembro de 2026 — Primeira entrega da landing page
 
 - **Identidade e layout.** Reaproveitamos o símbolo da Lab e fotos do site anterior, criamos a colagem da abertura com IA e aplicamos Bricolage Grotesque e Geist. Ajustamos a abertura para caber em 390 × 844 px na prévia testada.
