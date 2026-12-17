@@ -23,7 +23,7 @@ Use Node 22.18+ da linha 22 para coincidir com a função da Vercel. O ambiente 
 | Preços | Valores iniciais de Fundação e Tração, verba separada, prazos, mínimo de seis meses e eventual selo de plano mais escolhido. Atualizar também o FAQ. |
 | Trabalhos | Quatro cases autorizados com imagens 16:10, setor, desafio, entregas e duas métricas com fonte. Criar um Markdown por case em src/content/work conforme lab.md. O campo resultado aceita dois objetos com valor e rotulo em texto. A amostra atual é a colagem da própria página. |
 | Compromissos | Confirmar prazo e escopo por escrito, relatório comentado, direitos das entregas, senioridade e acesso aos sócios. Revisar estimativas de resultado e retorno em um dia útil. |
-| Depoimentos | Substituir os três exemplos em `src/components/sections/Testimonials.astro` por falas aprovadas com nome, cargo, empresa e foto autorizada. Os retratos ilustrativos estão em `src/assets/testimonials/`. Depois de substituir falas e fotos, definir `provisorios` como `false` para retirar o aviso. |
+| Depoimentos | Substituir os três exemplos em `src/components/sections/Testimonials.astro` por falas aprovadas com nome, empresa e foto autorizada. Os retratos ilustrativos estão em `src/assets/testimonials/`. |
 | Contato | Confirmar e-mail, telefone, Instagram, duração de 45 minutos, faixas de orçamento, destino dos leads e responsável pelo atendimento. |
 | Publicação | Confirmar domínio, projeto Vercel, política de privacidade, retenção e fornecedores de dados, GTM, GA4 e Meta Pixel. |
 

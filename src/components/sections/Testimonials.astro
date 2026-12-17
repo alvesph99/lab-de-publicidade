@@ -7,31 +7,26 @@ import portraitThree from "../../assets/testimonials/retrato-03.webp";
 type Testimonial = {
   fala: string;
   nome: string;
-  cargo: string;
   empresa: string;
   foto: ImageMetadata;
 };
 
-const provisorios = true;
 const testimonials: Testimonial[] = [
   {
     fala: "A Lab nos ajudou a explicar o que fazemos de um jeito que nossos clientes entendem. Hoje, o site e as conversas comerciais partem da mesma mensagem.",
     nome: "Nome do cliente",
-    cargo: "Cargo",
     empresa: "Empresa",
     foto: portraitOne,
   },
   {
     fala: "As reuniões com a Lab deixaram claro o que estávamos testando nas campanhas e o que precisávamos decidir a cada rodada.",
     nome: "Nome do cliente",
-    cargo: "Cargo",
     empresa: "Empresa",
     foto: portraitTwo,
   },
   {
     fala: "Ter criação, conteúdo e mídia na mesma conversa ajudou nosso time a definir prioridades e acompanhar as entregas.",
     nome: "Nome do cliente",
-    cargo: "Cargo",
     empresa: "Empresa",
     foto: portraitThree,
   },
@@ -43,125 +38,152 @@ const testimonials: Testimonial[] = [
     <h2 id="depoimentos">
       O que dizem <span>nossos clientes.</span>
     </h2>
-    {provisorios && <p class="rascunho">Depoimentos e retratos ilustrativos</p>}
     <div class="depoimentos">
-      {testimonials.map(({ fala, nome, cargo, empresa, foto }, index) => {
-        const destaque = index === 0;
-        return (
-          <figure class:list={{ destaque }}>
+      {testimonials.map(({ fala, nome, empresa, foto }) => (
+        <figure data-testimonial-card>
+          <figcaption class="autoria">
             <Image
               class="retrato"
               src={foto}
               alt=""
-              widths={destaque ? [320, 480, 508] : [128, 256]}
-              sizes={destaque ? "(max-width: 599px) 90vw, 36vw" : "128px"}
+              width={224}
+              widths={[96, 144, 224]}
+              sizes="(max-width: 1100px) 88px, (max-width: 1400px) 8vw, 112px"
               loading="lazy"
               decoding="async"
             />
-            <figcaption class="relato">
-              <blockquote>
-                {destaque && (
-                  <span class="aspas" aria-hidden="true">
-                    “
-                  </span>
-                )}
-                <p>{fala}</p>
-              </blockquote>
-              <p class="autoria">
-                <strong>{nome}</strong>
-                <span>
-                  {cargo} · {empresa}
-                </span>
-              </p>
-            </figcaption>
-          </figure>
-        );
-      })}
+            <p>
+              <strong>{nome}</strong>
+              <span>{empresa}</span>
+            </p>
+          </figcaption>
+          <blockquote>
+            <p>{fala}</p>
+          </blockquote>
+        </figure>
+      ))}
     </div>
   </section>
 )}
 
+<script>
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute("data-revealed", "");
+        observer.unobserve(target);
+      }
+    });
+
+    for (const card of document.querySelectorAll("[data-testimonial-card]")) {
+      observer.observe(card);
+    }
+  }
+</script>
+
 <style>
-  .rascunho {
-    margin-block: -12px clamp(20px, 3vw, 40px);
-    color: var(--cream-70);
-    font-size: 0.875rem;
+  .block {
+    padding-block-end: calc(var(--space) * 0.75);
+  }
+  h2 {
+    margin-block-end: clamp(40px, 4vw, 56px);
+    font-size: clamp(36px, 4.5vw, 64px);
+    text-align: center;
   }
   .depoimentos {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(24px, 4vw, 56px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
   }
   figure {
     margin: 0;
     display: grid;
-    grid-template-columns: clamp(72px, 9vw, 128px) minmax(0, 1fr);
-    align-items: start;
-    gap: var(--gap);
-    padding-block-start: var(--gap);
-    border-block-start: 1px solid var(--line);
+    align-content: start;
+    justify-items: center;
+    gap: 20px;
+    padding: clamp(24px, 3vw, 44px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--ink-2);
+    text-align: center;
     overflow-wrap: anywhere;
   }
-  .destaque {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-    align-items: center;
-    gap: clamp(24px, 5vw, 80px);
-    padding: 0;
-    border: 0;
-  }
   .retrato {
-    width: 100%;
+    width: clamp(88px, 8vw, 112px);
+    aspect-ratio: 1;
     height: auto;
-    aspect-ratio: 4 / 5;
+    border: 1px solid var(--line);
+    border-radius: 50%;
     object-fit: cover;
     object-position: 50% 32%;
     filter: grayscale(1);
     background: var(--ink-3);
   }
-  .destaque .retrato {
-    aspect-ratio: 6 / 7;
-  }
-  .relato {
-    display: grid;
-    gap: 16px;
-  }
-  .destaque .relato {
-    gap: clamp(20px, 3vw, 40px);
-  }
-  .destaque blockquote {
-    font: 600 clamp(24px, 3.2vw, 48px) / 1.13 var(--display);
-    letter-spacing: -0.035em;
-  }
-  .destaque blockquote p {
-    max-width: 27ch;
-  }
-  .aspas {
-    display: block;
-    height: 0.55em;
-    color: var(--pink);
-    font-size: 2.75em;
-    line-height: 0.9;
-  }
   .autoria {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
     line-height: 1.4;
+  }
+  .autoria strong {
+    font-size: 1.125rem;
   }
   .autoria span {
     display: block;
+    margin-block-start: 4px;
     color: var(--cream-70);
     font-size: 0.875rem;
+  }
+  blockquote {
+    max-width: 36ch;
+  }
+  @media (hover: hover) {
+    figure:hover {
+      border-color: color-mix(in srgb, var(--pink) 45%, var(--line));
+      background: var(--ink-3);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    figure {
+      transition:
+        transform 240ms var(--ease),
+        border-color 200ms var(--ease),
+        background-color 200ms var(--ease);
+    }
+    figure[data-revealed] {
+      animation: revelar-depoimento 520ms var(--ease) var(--atraso, 0ms)
+        backwards;
+    }
+    @media (min-width: 800px) {
+      figure:nth-child(2) {
+        --atraso: 70ms;
+      }
+      figure:nth-child(3) {
+        --atraso: 140ms;
+      }
+    }
+    @media (hover: hover) {
+      .retrato {
+        transition: transform 240ms var(--ease);
+      }
+      figure:hover {
+        transform: translateY(-4px);
+      }
+      figure:hover .retrato {
+        transform: scale(1.06);
+      }
+    }
+  }
+  @keyframes revelar-depoimento {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
   }
   @media (max-width: 799px) {
     .depoimentos {
       grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  @media (max-width: 599px) {
-    .destaque {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .destaque .retrato {
-      aspect-ratio: 1;
     }
   }
 </style>
