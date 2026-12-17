@@ -23,7 +23,7 @@ Use Node 22.18+ da linha 22 para coincidir com a função da Vercel. O ambiente 
 | Preços | Valores iniciais de Fundação e Tração, verba separada, prazos, mínimo de seis meses e eventual selo de plano mais escolhido. Atualizar também o FAQ. |
 | Trabalhos | Quatro cases autorizados com imagens 16:10, setor, desafio, entregas e duas métricas com fonte. Criar um Markdown por case em src/content/work conforme lab.md. O campo resultado aceita dois objetos com valor e rotulo em texto. A amostra atual é a colagem da própria página. |
 | Compromissos | Confirmar prazo e escopo por escrito, relatório comentado, direitos das entregas, senioridade e acesso aos sócios. Revisar estimativas de resultado e retorno em um dia útil. |
-| Depoimentos | Três falas aprovadas com nome, cargo e empresa. A seção está ausente. |
+| Depoimentos | Substituir os três exemplos em `src/components/sections/Testimonials.astro` por falas aprovadas com nome, cargo, empresa e foto autorizada. Os retratos ilustrativos estão em `src/assets/testimonials/`. Depois de substituir falas e fotos, definir `provisorios` como `false` para retirar o aviso. |
 | Contato | Confirmar e-mail, telefone, Instagram, duração de 45 minutos, faixas de orçamento, destino dos leads e responsável pelo atendimento. |
 | Publicação | Confirmar domínio, projeto Vercel, política de privacidade, retenção e fornecedores de dados, GTM, GA4 e Meta Pixel. |
 
@@ -31,7 +31,7 @@ Use Node 22.18+ da linha 22 para coincidir com a função da Vercel. O ambiente 
 
 A arte quadrada mantém as pontas do recorte. O título usa três linhas. O desktop usa GSAP, SplitText e Lenis. Telas menores ou de toque usam rolagem nativa e entradas CSS onde suportadas. A preferência de movimento reduzido desativa os efeitos. A seção de serviços usa uma única foto de processo, com detalhes expansíveis por clique e teclado.
 
-O carrossel de depoimentos, o letreiro de logos e os contadores de métricas não foram implementados por falta do conteúdo aprovado. A galeria tem um projeto, abre detalhes no próprio cartão e prevê rolagem para múltiplos itens. A barra de progresso e a navegação para todos os trabalhos ainda dependem da galeria completa.
+A esteira mostra os sete logos fornecidos. Os contadores de métricas aguardam conteúdo aprovado. A galeria tem um projeto, abre detalhes no próprio cartão e prevê rolagem para múltiplos itens. A barra de progresso e a navegação para todos os trabalhos ainda dependem da galeria completa.
 
 Testes locais em Chrome headless para 390, 768, 1024, 1440 e 1920 px. Os testes com webhook simulado cobrem sucesso e erro. Antes do lançamento, testar o destino real com dados autorizados, revisar em iOS, Safari, Firefox e Edge e repetir a auditoria no domínio definitivo. O relatório lighthouse.html usa a saída estática local com compressão gzip, sem GTM configurado.
 
