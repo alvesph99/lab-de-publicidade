@@ -1,7 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { method } from "./method";
 import { services } from "./services";
 import { manifesto } from "./manifesto";
 import { work } from "./work";
@@ -63,10 +62,6 @@ media.add("(prefers-reduced-motion:no-preference)", () => {
       .querySelectorAll("details")
       .forEach((el) => el.removeEventListener("toggle", refresh));
 });
-media.add(
-  "(prefers-reduced-motion:no-preference) and (min-width:900px) and (min-height:700px)",
-  method,
-);
 media.add("(prefers-reduced-motion:no-preference) and (pointer:fine)", () => {
   const cleanup = smooth();
   const stop = services();
