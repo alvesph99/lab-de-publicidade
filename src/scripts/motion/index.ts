@@ -1,7 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { method } from "./method";
 import { services } from "./services";
 import { manifesto } from "./manifesto";
 import { work } from "./work";
@@ -38,7 +37,6 @@ media.add("(prefers-reduced-motion:no-preference)", () => {
     });
   }
   gsap.from(".offers article", {
-    y: 60,
     opacity: 0,
     duration: 0.9,
     stagger: 0.12,
@@ -64,10 +62,6 @@ media.add("(prefers-reduced-motion:no-preference)", () => {
       .querySelectorAll("details")
       .forEach((el) => el.removeEventListener("toggle", refresh));
 });
-media.add(
-  "(prefers-reduced-motion:no-preference) and (min-width:900px) and (min-height:700px)",
-  method,
-);
 media.add("(prefers-reduced-motion:no-preference) and (pointer:fine)", () => {
   const cleanup = smooth();
   const stop = services();
@@ -92,12 +86,13 @@ media.add("(pointer:fine) and (prefers-reduced-motion:no-preference)", () => {
   function move(e: PointerEvent) {
     if (!dot.isConnected) document.body.append(dot);
     const view = (e.target as Element).closest("#trabalhos summary");
-    dot.classList.toggle("view", !!view);
+    const action = (e.target as Element).closest<HTMLElement>("[data-cursor-label]");
+    dot.classList.toggle("view", !!view || !!action);
     const label = view
       ? view.parentElement?.hasAttribute("open")
         ? "Fechar"
         : "Ver"
-      : "";
+      : action?.dataset.cursorLabel ?? "";
     if (dot.textContent !== label) dot.textContent = label;
     dot.style.translate = e.clientX - 36 + "px " + (e.clientY - 36) + "px";
   }

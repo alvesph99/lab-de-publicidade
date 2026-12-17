@@ -42,9 +42,16 @@ Configure as variáveis no projeto da Vercel antes de rodar o build de produçã
 - [Estilos](src/styles/) concentram os tokens de cores, tipografia e espaçamento. O [guia visual](DESIGN.md) documenta as decisões de identidade.
 - [Coleção de trabalhos](src/content/work/) guarda os cases em Markdown. Use o [projeto autoral da Lab](src/content/work/lab.md) como exemplo para incluir novos casos.
 - [Endpoint de leads](src/pages/api/lead.ts) recebe o formulário. As regras em [lead.ts](src/lead.ts) são usadas pelo navegador e pelo servidor.
-- [Scripts](src/scripts/) implementam formulário, analytics e movimento. O Astro gera a página em HTML estático. GSAP, SplitText e Lenis são carregados separadamente em desktops compatíveis.
+- [Scripts](src/scripts/) implementam formulário, analytics e movimento. O Astro gera a página em HTML estático. O Método usa GSAP e ScrollTrigger também no mobile. Animações como SplitText e a rolagem suave com Lenis são carregadas separadamente em desktops compatíveis.
 
 ## Devlog
+
+### 17 de dezembro de 2026 — Ajustes de navegação e interação
+
+- **Serviços.** A abertura e o fechamento dos cards têm uma transição suave em navegadores compatíveis, respeitando a preferência por movimento reduzido. Os títulos transitam do creme para o rosa ao passar o mouse. As tags ficaram maiores e se adaptam a telas estreitas.
+- **Método.** Investigar, Definir, Idear, Experimentar e Observar têm cards com títulos em Anton, imagens em WebP e entregáveis. A rolagem troca os cards dentro de um painel fixo, com entrada escalonada dos itens e uma linha de progresso contínua. Em telas onde o painel não cabe ou com movimento reduzido, os cards aparecem em sequência na página.
+- **Agendamento.** O link mantém o sublinhado fixo e usa o cursor existente para apresentar a ação “Agendar” em dispositivos compatíveis.
+- **Página.** A seção de contratação aparece após os diferenciais, e o gradiente do rodapé foi atualizado.
 
 ### 13 de dezembro de 2026 — Primeira entrega da landing page
 

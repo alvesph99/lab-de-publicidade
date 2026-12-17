@@ -1,26 +1,44 @@
 ---
+import "@fontsource/anton/latin-400.css";
+import { Image } from "astro:assets";
+import investigar from "../../assets/process-images/Investigar_ Binoculars and Pink Swirl.png";
+import definir from "../../assets/process-images/Definir_ Pink-Eyed Classical Collage.png";
+import idear from "../../assets/process-images/Retro Neon Idea Collage Poster.png";
+import experimentar from "../../assets/process-images/Step 4_ Experimentar Poster.png";
+import observar from "../../assets/process-images/Observe_ Binoculars and Data Charts.png";
+
 const steps = [
   [
     "Investigar",
-    "Imersão no negócio, no mercado, no público e no que já foi tentado.",
-    "Diagnóstico e mapa de oportunidades",
+    "Mergulhamos no seu negócio, no mercado e no público para entender o desafio de verdade.",
+    ["Diagnóstico", "Mapa de oportunidades"],
+    investigar,
   ],
   [
-    "Posicionar",
-    "Decidimos o que dizer, para quem e com qual argumento de valor.",
-    "Estratégia, mensagem e direção criativa",
+    "Definir",
+    "Transformamos o que descobrimos em um objetivo claro e uma direção para o projeto.",
+    ["Prioridades", "Direcionamento estratégico"],
+    definir,
   ],
   [
-    "Construir",
-    "Marca, site, campanhas e conteúdo, em formatos que fazem sentido para o objetivo.",
-    "Entregas aprovadas por etapa",
+    "Idear",
+    "Exploramos ideias e caminhos criativos para conectar a sua marca às pessoas certas.",
+    ["Conceitos criativos", "Propostas para o desafio"],
+    idear,
   ],
   [
-    "Escalar",
-    "Medimos, aprendemos e ajustamos. O que funciona ganha investimento.",
-    "Relatórios e plano dos próximos ciclos",
+    "Experimentar",
+    "Tiramos as ideias do papel, testamos caminhos e colocamos as soluções em prática.",
+    ["Testes e protótipos", "Soluções desenvolvidas"],
+    experimentar,
   ],
-];
+  [
+    "Observar",
+    "Acompanhamos os resultados, aprendemos com as respostas e ajustamos o que for preciso.",
+    ["Aprendizados", "Próximos passos"],
+    observar,
+  ],
+] as const;
 ---
 
 <section
@@ -36,7 +54,7 @@ const steps = [
         Pensar também é fazer. <span>Sem fórmula pronta.</span>
       </h2>
       <p>
-        Quatro movimentos, adaptados a cada projeto. Você sabe sempre onde
+        Cinco etapas, adaptadas a cada projeto. Você sabe sempre onde
         estamos e o que vem depois.
       </p>
       <div class="mask" aria-hidden="true">
@@ -44,25 +62,44 @@ const steps = [
       </div>
     </div>
     <div class="steps">
-      <i></i>
-      {steps.map(([name, desc, result], i) => (
+      <div class="progress" aria-hidden="true"><i></i></div>
+      {steps.map(([name, desc, result, image], i) => (
         <article>
           <h3>
             <span>0{i + 1} / </span>
             {name}
           </h3>
-          <p class="lead">{desc}</p>
-          <p>
-            Você recebe
-            <br />
-            <strong>{result}</strong>
-          </p>
+          <div class="step-image">
+            <Image
+              src={image}
+              alt=""
+              format="webp"
+              width={640}
+              widths={[400, 640, 960, 1280]}
+              sizes="(min-width: 1480px) 580px, (min-width: 900px) 43vw, 90vw"
+              loading="lazy"
+            />
+          </div>
+          <p>{desc}</p>
+          <div class="deliverables">
+            <p><strong>Você recebe:</strong></p>
+            <ul role="list">
+              {result.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
         </article>
       ))}
     </div>
   </div>
 </section>
+<script>
+  import { method } from "../../scripts/motion/method";
+  method();
+</script>
 <style>
+  #metodo {
+    content-visibility: visible;
+  }
   h2 {
     font-size: clamp(40px, 5vw, 72px);
   }
@@ -73,46 +110,102 @@ const steps = [
   b {
     display: block;
     color: var(--pink);
-    font: 800 min(18vw, 28vh)/0.9 var(--display);
+    font: 800 min(18vw, 22vh)/0.9 var(--display);
     letter-spacing: -0.07em;
   }
   article {
-    border-top: 1px solid var(--line);
-    padding: 48px 0;
+    padding: 36px 0;
     display: grid;
     align-content: center;
-    gap: 24px;
+    gap: 18px;
   }
-  span:not(h2 span) {
+  h3 {
     color: var(--pink);
+    font-family: "Anton", var(--display);
+    font-size: clamp(30px, 3.8vw, 60px);
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
   }
-  @media (min-width: 900px) and (pointer: fine) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-    .head {
-      align-self: start;
-      position: sticky;
-      top: 12vh;
-    }
-    .mask {
+  h3 span {
+    display: block;
+    margin-bottom: 10px;
+    font: 500 12px var(--mono);
+  }
+  .step-image {
+    aspect-ratio: 2 / 1;
+    background: #737373;
+    overflow: hidden;
+  }
+  .step-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .deliverables {
+    margin-top: 6px;
+  }
+  .deliverables ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    list-style: none;
+  }
+  .deliverables li {
+    background: #303030;
+    border-radius: 999px;
+    padding: 8px 16px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+  }
+  .steps {
+    position: relative;
+    min-width: 0;
+    padding-left: clamp(16px, 3.5vw, 48px);
+  }
+  .progress {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .progress i {
+    display: block;
+    height: 100%;
+    background: var(--pink);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  [data-method-pinned] .steps {
+    display: grid;
+  }
+  [data-method-pinned] article {
+    grid-area: 1 / 1;
+    align-content: start;
+  }
+  [data-method-pinned] article:not([data-current]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  [data-method-pinned] .step-image {
+    max-height: 32svh;
+  }
+  @media (min-width: 900px) {
+    [data-method-pinned] .mask {
       display: block;
       margin-top: 32px;
     }
-    .steps {
-      position: relative;
-      border-left: 1px solid var(--line);
-    }
-    i {
-      position: absolute;
-      inset: 0 auto 0 -1px;
-      width: 2px;
-      background: var(--pink);
-      transform-origin: top;
-    }
-    article {
-      min-height: 80svh;
-      padding-left: 48px;
-    }
-    h3 span {
+    [data-method-pinned] h3 span {
       display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    [data-method-pinned] article {
+      padding-block: 20px;
+      gap: 12px;
     }
   }
 </style>

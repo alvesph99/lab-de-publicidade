@@ -9,23 +9,17 @@ import { fields, needs, budgets, whats } from "../../lead";
   aria-labelledby="contact"
   data-motion="slot-contact"
 >
-  <div class="wrap">
-    <p class="eyebrow">[08] Vamos conversar</p>
-    <h2 id="contact">
-      O que sua marca <span>precisa comunicar?</span>
-    </h2>
-    <div class="columns">
-      <div>
+  <div class="wrap contact-layout">
+      <div class="contact-heading">
+        <p class="eyebrow">[08] Vamos conversar</p>
+        <h2 id="contact">
+          O que sua marca <span>precisa comunicar?</span>
+        </h2>
         <p class="lead">
           Conte sobre o negócio e o desafio. Respondemos em até{" "}
           <strong>1 dia útil</strong> com os próximos passos. Se fizer sentido,
           marcamos o diagnóstico.
         </p>
-        <a href={whats}>WhatsApp ↗</a>
-        <br />
-        <a href="https://www.instagram.com/labdepublicidade/">
-          @labdepublicidade ↗
-        </a>
       </div>
       <!-- TODO:CLIENTE e-mail e faixas de investimento -->
       <form action="/api/lead" method="post">
@@ -85,15 +79,37 @@ import { fields, needs, budgets, whats } from "../../lead";
           Prefere WhatsApp? Chame agora →
         </a>
       </form>
-    </div>
   </div>
 </section>
 <script>
   import "../../scripts/form";
 </script>
 <style>
-  .columns {
-    margin-top: 64px;
+  .contact-layout {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+  }
+  .contact-heading {
+    min-width: 0;
+  }
+  @media (min-width: 1024px) {
+    .contact-layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: clamp(40px, 5vw, 80px);
+    }
+    h2 {
+      font-size: clamp(40px, 4.2vw, 64px);
+    }
+    .lead {
+      font-size: 20px;
+    }
+  }
+  @media (min-width: 1024px) and (min-height: 800px) {
+    .contact-heading {
+      position: sticky;
+      top: 112px;
+    }
   }
   .lead {
     margin-bottom: 32px;
@@ -164,6 +180,29 @@ import { fields, needs, budgets, whats } from "../../lead";
   }
   form p {
     font-size: 15px;
+  }
+  [role="status"]:empty {
+    display: none;
+  }
+  a.fallback {
+    width: fit-content;
+    max-width: 100%;
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: left calc(100% - 9px);
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: background-size var(--move);
+  }
+  a.fallback:is(:hover, :focus-visible) {
+    background-size: 100% 1px;
+    text-decoration: none;
+  }
+  @media (min-width: 1024px) {
+    a.fallback {
+      justify-self: center;
+      text-align: center;
+    }
   }
   form :global(.btn) {
     font-size: 16px;

@@ -38,10 +38,13 @@ const faq = [
   aria-labelledby="questions"
   data-motion="slot-faq"
 >
-  <p class="eyebrow">[07] Dúvidas</p>
-  <h2 id="questions">
-    O que normalmente <span>perguntam antes de começar.</span>
-  </h2>
+  <div class="faq-heading">
+    <p class="eyebrow">[07] Dúvidas</p>
+    <h2 id="questions">
+      O que normalmente <span>perguntam antes de começar.</span>
+    </h2>
+  </div>
+  <div class="faq-list">
   {faq.map(([q, a], i) => (
     <article>
       <h3>
@@ -57,6 +60,7 @@ const faq = [
       </div>
     </article>
   ))}
+  </div>
 </section>
 <script
   type="application/ld+json"
@@ -87,6 +91,27 @@ const faq = [
   );
 </script>
 <style>
+  .faq-list {
+    min-width: 0;
+  }
+  @media (min-width: 1024px) {
+    section {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+      gap: clamp(40px, 5vw, 80px);
+    }
+    h2 {
+      font-size: clamp(40px, 4.2vw, 64px);
+      margin-bottom: 0;
+    }
+  }
+  @media (min-width: 1024px) and (min-height: 650px) {
+    .faq-heading {
+      position: sticky;
+      top: 112px;
+    }
+  }
   article {
     border-top: 1px solid var(--line);
   }
@@ -97,9 +122,26 @@ const faq = [
     justify-content: space-between;
     text-align: left;
     gap: 24px;
-    padding: 24px 0;
+    padding: 24px var(--gap);
     font-weight: 500;
     font-size: clamp(21px, 2.2vw, 32px);
+    position: relative;
+    isolation: isolate;
+  }
+  button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--pink);
+    clip-path: inset(100% 0 0);
+    transition: clip-path var(--move);
+  }
+  button:is(:hover, :focus-visible)::before {
+    clip-path: inset(0);
+  }
+  button:is(:hover, :focus-visible) {
+    color: var(--ink);
   }
   span[aria-hidden] {
     font-weight: 300;
@@ -108,7 +150,18 @@ const faq = [
   }
   [aria-expanded="true"] span {
     transform: rotate(45deg);
-    color: var(--pink);
+    color: var(--ink);
+  }
+  article:has([aria-expanded="true"]) {
+    background: var(--pink);
+    color: var(--ink);
+  }
+  article:has([aria-expanded="true"]) .lead {
+    color: var(--ink);
+  }
+  button[aria-expanded="true"]:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: -4px;
   }
   [role="region"] {
     display: grid;
@@ -126,6 +179,7 @@ const faq = [
     overflow: hidden;
   }
   .lead {
+    padding-inline: var(--gap);
     padding-bottom: 32px;
     color: var(--cream-70);
   }
