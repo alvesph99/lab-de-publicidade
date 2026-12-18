@@ -1,0 +1,153 @@
+---
+import dariany from "../../assets/clients-logos/dariany.webp?url";
+import drexys from "../../assets/clients-logos/Logo completa branca Drexys.svg?url";
+import ecomtabil from "../../assets/clients-logos/ecomtabil-logo-white.svg?url";
+import masterLinea from "../../assets/clients-logos/logo-master-linea.svg?url";
+import multiBpo from "../../assets/clients-logos/multibpo.webp?url";
+import neolevo from "../../assets/clients-logos/logo-neolevo.svg?url";
+import solara from "../../assets/clients-logos/solara.webp?url";
+
+const clients = [
+  { name: "Drexys", logo: drexys },
+  { name: "Ecomtábil", logo: ecomtabil },
+  { name: "Master Linea", logo: masterLinea },
+  { name: "Multi BPO", logo: multiBpo },
+  { name: "Neolevo", logo: neolevo },
+  { name: "Dariany Assessoria", logo: dariany },
+  { name: "Solara", logo: solara },
+];
+---
+
+<section class="clients block" aria-labelledby="clientes" data-client-marquee>
+  <h2 class="wrap" id="clientes">
+    Empresas <span>que confiam na Lab.</span>
+  </h2>
+  <div class="marquee">
+    {[false, true].map((duplicate) => (
+      <ul
+        class="logos"
+        role="list"
+        aria-hidden={duplicate ? "true" : undefined}
+      >
+        {clients.map(({ name, logo }) => (
+          <li
+            class:list={["logo", { "logo-master-linea": logo === masterLinea }]}
+          >
+            <img
+              src={logo}
+              alt={duplicate ? "" : name}
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<script>
+  const marquee = document.querySelector<HTMLElement>("[data-client-marquee]");
+  const viewport = marquee?.querySelector(".marquee");
+
+  if (marquee && viewport) {
+    const observer = new IntersectionObserver(([entry]) => {
+      marquee.toggleAttribute("data-in-view", entry.isIntersecting);
+    });
+    observer.observe(viewport);
+    marquee.setAttribute("data-ready", "");
+  }
+</script>
+
+<style>
+  .clients {
+    padding-block: clamp(56px, 7vw, 112px);
+  }
+  h2 {
+    margin-block: 0 clamp(24px, 4vw, 48px);
+    font-size: clamp(36px, 5vw, 76px);
+    text-align: center;
+  }
+  .marquee {
+    width: min(1160px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
+  }
+  .logos {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    padding-block: 12px;
+    list-style: none;
+  }
+  .logos[aria-hidden="true"] {
+    display: none;
+  }
+  .logo {
+    display: grid;
+    place-items: center;
+    flex: 0 0 clamp(132px, 15vw, 218px);
+    height: clamp(84px, 9vw, 132px);
+    padding-inline: clamp(16px, 2.6vw, 38px);
+  }
+  .logo-master-linea {
+    padding-inline: clamp(8px, 1.8vw, 26px);
+  }
+  .logo img {
+    width: 100%;
+    height: clamp(40px, 5vw, 68px);
+    object-fit: contain;
+    filter: grayscale(1) brightness(1.25);
+    opacity: 0.8;
+    transition:
+      filter 220ms var(--ease),
+      opacity 220ms var(--ease);
+  }
+  @media (hover: hover) {
+    .logo:hover img {
+      filter: none;
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ready] .marquee {
+      display: flex;
+      overflow: clip;
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 clamp(16px, 5vw, 80px),
+        #000 calc(100% - clamp(16px, 5vw, 80px)),
+        transparent
+      );
+    }
+    [data-ready] .logos {
+      display: flex;
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
+      min-width: 100%;
+      animation: slide 36s linear infinite paused;
+    }
+    [data-ready][data-in-view] .logos {
+      animation-play-state: running;
+    }
+    .logo img {
+      transition:
+        transform 260ms var(--ease),
+        filter 220ms var(--ease),
+        opacity 220ms var(--ease);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-ready][data-in-view] .marquee:hover .logos {
+      animation-play-state: paused;
+    }
+    .logo:hover img {
+      transform: scale(1.14);
+    }
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+</style>
